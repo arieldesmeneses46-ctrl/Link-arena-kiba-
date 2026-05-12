@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Arena Society</title>
+    <style>
+        * { box-sizing: border-box; font-family: sans-serif; }
+        body { 
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; 
+        }
+        .container { background: #fdfdfd; padding: 2rem; border-radius: 15px; width: 90%; max-width: 400px; border-top: 8px solid #1b8a7d; }
+        h2 { color: #2c3e50; text-align: center; text-transform: uppercase; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #556a7d; font-weight: bold; font-size: 13px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; background: #fff; }
+        button { width: 100%; padding: 15px; border: none; border-radius: 8px; background-color: #1b8a7d; color: white; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>AGENDAR PARTIDA</h2>
+    
+    <div class="form-group">
+        <label>Nome do Cliente ou Times</label>
+        <input type="text" id="nome" placeholder="Ex: Renan">
+    </div>
+
+    <div class="form-group">
+        <label>Data do Jogo</label>
+        <input type="date" id="data">
+    </div>
+
+    <div class="form-group">
+        <label>Horário</label>
+        <input type="time" id="hora">
+    </div>
+
+    <div class="form-group">
+        <label>Arena</label>
+        <input type="text" id="arena" value="KIBA" readonly style="background: #f1f1f1;">
+    </div>
+
+    <button onclick="enviarWhatsApp()">Confirmar via WhatsApp</button>
+</div>
+
+<script>
+    function enviarWhatsApp() {
+        // --- COLOQUE SEU NÚMERO AQUI ---
+        const SEU_NUMERO = "5598991175216"; 
+        
+        // Pegando os elementos pelos IDs corretos
+        const nomeObj = document.getElementById('nome');
+        const dataObj = document.getElementById('data');
+        const horaObj = document.getElementById('hora');
+        const arenaObj = document.getElementById('arena');
+
+        // Validação simples
+        if (!nomeObj.value || !dataObj.value || !horaObj.value) {
+            alert("Preencha todos os campos!");
+            return;
+        }
+
+        const dataFormatada = dataObj.value.split('-').reverse().join('/');
+
+        const mensagem = `*NOVO AGENDAMENTO*%0A%0A` +
+                         ` Cliente: ${nomeObj.value}%0A` +
+                         ` Data: ${dataFormatada}%0A` +
+                         ` Horário: ${horaObj.value}%0A` +
+                         ` Arena: ${arenaObj.value}`;
+
+        const url = `https://wa.me/${SEU_NUMERO}?text=${mensagem}`;
+
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
